@@ -1,0 +1,51 @@
+name: Windows
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref_type != 'tag'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and run offline checks
+        shell: pwsh
+        run: ./package.ps1
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build, test and verify the Windows archive
+        shell: pwsh
+        run: ./package.ps1
+      - name: Publish the tagged version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @'
+          下载 **CodexResetWatch-win-x64.zip**，解压到固定目录并双击 `CodexResetWatch.exe`。单击托盘图标查看预告和分时段重置概率，右键可测试提醒或开启登录自启。
+
+          - 新预告、预告时间更正及重置卡发放消息会弹窗，单纯的概率变化保持静默。
+          - 更新前请先从托盘菜单退出。校验值见 `SHA256SUMS.txt`。程序未做代码签名。
+          - 数据来自 [Codex Reset Observatory](https://github.com/gussuri/codex-reset-observatory)。请以原帖与个人账户为准。
+          '@
+          gh release create "$env:GITHUB_REF_NAME" dist/CodexResetWatch-win-x64.zip dist/SHA256SUMS.txt --verify-tag --title "Codex Reset Watch $env:GITHUB_REF_NAME" --notes "$notes"
