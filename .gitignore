@@ -1,0 +1,23 @@
+# Local build, preview and release output
+/bin/
+/obj/
+/dist/
+*.exe
+*.pdb
+*.zip
+*.bak
+*.tmp
+
+# Per-user app state and local configuration
+state.json*
+*.log
+*.lnk
+.env
+.env.*
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,135 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Codex 重置提醒"
+ Width="394" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize"
+ WindowStartupLocation="Manual" ShowInTaskbar="False" Topmost="True"
+ AllowsTransparency="True" Background="Transparent" ShowActivated="False"
+ FontFamily="Segoe UI,Microsoft YaHei UI" FontSize="13" Foreground="#19243D"
+ TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="#566079"/>
+   <Setter Property="Padding" Value="7,6"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="Hit" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="7">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="#13505DBE"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hit" Property="Background" Value="#23505DBE"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Hit" Property="Background" Value="#20505DBE"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Hit" Property="Opacity" Value="0.55"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="meta"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#68728A"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+ </Window.Resources>
+ <Border Margin="12" Padding="18,16,18,12" CornerRadius="20" BorderBrush="#E1E5F2" BorderThickness="1" Background="#FEFEFF">
+  <Border.Effect><DropShadowEffect Color="#132047" Opacity=".22" ShadowDepth="3" BlurRadius="14"/></Border.Effect>
+  <StackPanel>
+   <DockPanel LastChildFill="True" Margin="0,0,0,15">
+    <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="10" Margin="0,0,10,0">
+     <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#7075FE" Offset="0"/><GradientStop Color="#3730A3" Offset="1"/></LinearGradientBrush></Border.Background>
+     <Viewbox Margin="5"><Canvas Width="24" Height="24">
+      <Path Stroke="#F9FAFF" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 21,9 A 9.5,9.5 0 1 1 15,3 M 16.8,11.5 A 4.9,4.9 0 1 1 12.5,7.2 M 12,12 L 20.5,3.5"/>
+      <Ellipse Width="3.8" Height="3.8" Fill="#A5F9E2" Canvas.Left="10.1" Canvas.Top="10.1"/>
+     </Canvas></Viewbox>
+    </Border>
+    <Button Name="CloseBtn" DockPanel.Dock="Right" Width="28" Height="28" ToolTip="关闭面板，继续在托盘运行" AutomationProperties.Name="关闭面板">
+      <Path Data="M 1,1 L 11,11 M 1,11 L 11,1" Stroke="#64708A" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Button>
+    <Button Name="ReloadBtn" DockPanel.Dock="Right" Width="28" Height="28" Margin="0,0,3,0" ToolTip="重新检查" AutomationProperties.Name="重新检查">
+      <Path Data="M 12,4 A 5.65,5.65 0 1 0 12,9 M 12,0.5 L 12,4 L 8.5,4" Stroke="#64708A" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Button>
+    <TextBlock Name="Heading" Text="Codex 重置提醒" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/>
+   </DockPanel>
+   <Border Name="Hero" CornerRadius="15" Background="#EEF1FF">
+    <Grid>
+     <Canvas Name="Ripples" Width="112" Height="82" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,1,1" IsHitTestVisible="False" ClipToBounds="True">
+      <Path Name="Wave" Data="M 6,82 A 95,95 0 0 1 112,12 M 28,82 A 73,73 0 0 1 112,34 M 52,82 A 51,51 0 0 1 112,56 M 77,82 A 28,28 0 0 1 112,76" Stroke="#185255CC" StrokeThickness="1.2"/>
+      <Ellipse Name="OrbHalo" Width="19" Height="19" Canvas.Left="53" Canvas.Top="29" Fill="#1A4A59DE"/>
+      <Ellipse Name="Orb" Width="7" Height="7" Canvas.Left="59" Canvas.Top="35" Fill="#994A59DE"/>
+     </Canvas>
+     <StackPanel Margin="15,11,13,14">
+      <DockPanel>
+       <Button Name="Origin" DockPanel.Dock="Right" Padding="5,3" FontSize="12" Foreground="#4253BA" Content="查看原帖  ↗"/>
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Path Name="NoticeSymbol" StrokeThickness="1.55" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Width="17" Height="17" Margin="0,0,6,0"/>
+        <TextBlock Name="EventLabel" Foreground="#384AB4" FontSize="13" VerticalAlignment="Center" FontWeight="SemiBold"/>
+       </StackPanel>
+      </DockPanel>
+      <TextBlock Name="When" FontSize="24" FontWeight="SemiBold" Margin="0,5,0,6" TextTrimming="CharacterEllipsis"/>
+      <TextBlock Name="Hint" FontSize="12.5" Foreground="#475472" TextWrapping="Wrap" LineHeight="19"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <StackPanel Name="Details" Margin="2,16,2,0">
+    <DockPanel Name="EstimateTitle" Margin="0,0,0,10">
+     <Border Name="LevelBg" DockPanel.Dock="Right" CornerRadius="12" Padding="9,3">
+      <StackPanel Orientation="Horizontal">
+       <Ellipse Name="LevelDot" Width="6" Height="6" Margin="0,0,6,0"/>
+       <TextBlock Name="LevelLabel" FontSize="12" FontWeight="SemiBold"/>
+      </StackPanel>
+     </Border>
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock Text="重置概率估计" Foreground="#23314A" FontWeight="SemiBold" FontSize="14"/>
+      <Border BorderThickness="1" BorderBrush="#93A1B6" CornerRadius="8" Width="14" Height="14" VerticalAlignment="Center" Margin="7,1,0,0">
+       <TextBlock Text="i" Foreground="#657692" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
+      </Border>
+     </StackPanel>
+    </DockPanel>
+    <Grid Margin="1,1,1,15">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="96"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Grid Name="Gauge" Width="94" Height="94">
+      <Ellipse Stroke="#EAF0F6" StrokeThickness="7"/>
+      <Path Name="Meter" StrokeThickness="7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" SnapsToDevicePixels="False"/>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Name="Score" FontSize="25" FontWeight="SemiBold" HorizontalAlignment="Center" FontFamily="Segoe UI" Typography.NumeralAlignment="Tabular"/>
+       <TextBlock Text="24 小时内" HorizontalAlignment="Center" FontSize="11.5" Foreground="#526178"/>
+      </StackPanel>
+     </Grid>
+     <Grid Grid.Column="1" Margin="21,5,0,5">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="57"/><ColumnDefinition Width="*"/><ColumnDefinition Width="46"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+      <TextBlock Style="{StaticResource meta}" Text="12 小时内"/>
+      <TextBlock Style="{StaticResource meta}" Text="48 小时内" Grid.Row="1"/>
+      <TextBlock Style="{StaticResource meta}" Text="72 小时内" Grid.Row="2"/>
+      <Border Grid.Column="1" Background="#ECF0F6" CornerRadius="4" Height="7"><Border Name="Fill12" CornerRadius="4" RenderTransformOrigin="0,0.5"/></Border>
+      <Border Grid.Row="1" Grid.Column="1" Background="#ECF0F6" CornerRadius="4" Height="7"><Border Name="Fill48" CornerRadius="4" RenderTransformOrigin="0,0.5"/></Border>
+      <Border Grid.Row="2" Grid.Column="1" Background="#ECF0F6" CornerRadius="4" Height="7"><Border Name="Fill72" CornerRadius="4" RenderTransformOrigin="0,0.5"/></Border>
+      <TextBlock Name="Score12" Grid.Column="2" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      <TextBlock Name="Score48" Grid.Column="2" Grid.Row="1" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      <TextBlock Name="Score72" Grid.Column="2" Grid.Row="2" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+     </Grid>
+    </Grid>
+    <Border Height="1" Background="#E9EDF4" Margin="0,0,0,8"/>
+    <DockPanel Margin="2,1,0,0">
+     <TextBlock Style="{StaticResource meta}" Text="上次重置" DockPanel.Dock="Left"/>
+     <Button Name="LastReset" HorizontalAlignment="Right" Foreground="#2F405E" Padding="5,6"/>
+    </DockPanel>
+    <DockPanel Margin="2,0,0,0">
+     <TextBlock Style="{StaticResource meta}" Text="重置卡" DockPanel.Dock="Left"/>
+     <Button Name="LastCard" HorizontalAlignment="Right" Padding="5,6" Foreground="#2F405E"/>
+    </DockPanel>
+    <Border BorderBrush="#E8EAF1" BorderThickness="0,1,0,0" Margin="2,8,2,0" Padding="0,9,0,0">
+     <DockPanel>
+      <Button Name="Homepage" Content="观测站  ↗" Foreground="#4756BC" FontSize="12" Padding="4,5" DockPanel.Dock="Right" ToolTip="打开 Codex Reset Observatory"/>
+      <StackPanel Orientation="Horizontal">
+       <Ellipse Name="Connection" Fill="#14936F" Width="6" Height="6" Margin="0,0,6,0"/>
+       <TextBlock Name="Status" Style="{StaticResource meta}" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+     </DockPanel>
+    </Border>
+   </StackPanel>
+   <DockPanel Name="SummaryLine" Visibility="Collapsed" Margin="2,11,2,1">
+    <Border Name="MiniBg" CornerRadius="11" DockPanel.Dock="Right" Padding="9,3" VerticalAlignment="Center">
+     <TextBlock Name="MiniLabel" FontSize="12" FontWeight="SemiBold"/>
+    </Border>
+    <TextBlock Name="Footnote" FontSize="12" Foreground="#64708A" VerticalAlignment="Center"/>
+   </DockPanel>
+  </StackPanel>
+ </Border>
+</Window>

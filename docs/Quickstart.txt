@@ -1,0 +1,17 @@
+﻿Codex Reset Watch  ·  Codex 重置提醒
+
+1. 将压缩包解压到固定目录，双击 CodexResetWatch.exe。
+2. 在 Windows 任务栏右下角找到雷达图标，它可能收在上箭头内。
+3. 单击图标查看详情。右键可测试弹窗、查看最近提醒、开启登录自启或退出。
+
+绿色表示未来 24 小时的估计概率至少为 70%，琥珀色表示 40% 至不足 70%，
+蓝色表示低于 40%。灰色表示估计不可用或已过期。概率变化不会弹窗。
+只有新预告、预告时间变更和发卡消息会触发提醒。请以原帖和个人账户为准。
+
+更新前请先从托盘退出，然后在原位置替换程序。
+卸载前请取消登录自启并退出。删除解压目录即可移除程序。
+若要清除提醒历史和日志，可另行移除 %LOCALAPPDATA%\CodexResetWatch 内的记录。
+
+项目主页  https://github.com/YJ-SONG-MONASH/codex-reset-watch
+数据来源  https://codex.gussuriworks.com/zh
+本工具为独立开源项目，与 OpenAI 无隶属关系。
